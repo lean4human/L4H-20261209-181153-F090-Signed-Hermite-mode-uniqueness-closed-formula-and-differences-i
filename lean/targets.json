@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-181153-F090-Signed-Hermite-mode-uniqueness-closed-formula-and-differences-i",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Let $H_n(x)=n!\\sum_{k=0}^{\\lfloor n/2\\rfloor}\\frac{(-1)^k(2x)^{n-2k}}{k!(n-2k)!}$ be the physicists' Hermite polynomial. Let $a(n)$ be the least $j\\in\\{0,\\dots,n\\}$ at which the signed coefficient $[x^j]H_n$ is maximal among $[x^i]H_n$, $0\\le i\\le n$. For every $n\\ge0$: (i) the maximum of the signed coefficients is attained at exactly one $j\\le n$; (ii) $a(n)=n-4q(n)$ with $q(n)=\\lfloor (2n+7-\\sqrt{8n+21})/8\\rfloor$; (iii) $a(n)$ is the least integer $j\\ge0$ with $j\\equiv n \\pmod 4$ and $F(j):=j^2+7j+7\\ge 2n$; (iv) $a(n+1)-a(n)\\in\\{1,-3\\}$. For example $H_5=32x^5-160x^3+120x$ gives $a(5)=1$.",
+          "title": "Signed Hermite mode: uniqueness, closed formula, and differences in {1,-3}",
+          "value": "The exponent of the largest signed coefficient of $H_n$ is the sequence OEIS A381423, and Sheppard conjectured that its successive differences are always 1 or -3. The note settles this and gives an explicit formula.\n\nThe proof uses the explicit expansion of $H_n$ and the ratio of consecutive coefficients, $C_{n,r}/C_{n,r-1}=(j+1)(j+2)(j+3)(j+4)/(16\\cdot 2r(2r-1))$. The numerator minus the denominator equals $X^2-Y^2+3$, which gives sign information that locates the unique maximum and yields the threshold $F(j)\\ge 2n$. Solving the threshold gives the floor formula, and the difference property follows from it."
+        },
+        "zh": {
+          "statement": "设 $H_n(x)=n!\\sum_{k=0}^{\\lfloor n/2\\rfloor}\\frac{(-1)^k(2x)^{n-2k}}{k!(n-2k)!}$ 为物理学家 Hermite 多项式。设 $a(n)$ 为使有符号系数 $[x^j]H_n$ 在 $[x^i]H_n$（$0\\le i\\le n$）中取最大值的最小 $j\\in\\{0,\\dots,n\\}$。则对每个 $n\\ge0$：(i) 有符号系数的最大值恰在一个 $j\\le n$ 处取得；(ii) $a(n)=n-4q(n)$，其中 $q(n)=\\lfloor (2n+7-\\sqrt{8n+21})/8\\rfloor$；(iii) $a(n)$ 是满足 $j\\equiv n \\pmod 4$ 且 $F(j):=j^2+7j+7\\ge 2n$ 的最小整数 $j\\ge0$；(iv) $a(n+1)-a(n)\\in\\{1,-3\\}$。例如 $H_5=32x^5-160x^3+120x$，故 $a(5)=1$。",
+          "title": "有符号 Hermite 众数：唯一性、闭式公式与差分属于 {1,-3}",
+          "value": "$H_n$ 最大有符号系数的指数是 OEIS A381423 序列，Sheppard 猜想其相邻差分总是 1 或 -3。本文证明了这一点并给出显式公式。\n\n证明利用 $H_n$ 的显式展开及相邻系数之比 $C_{n,r}/C_{n,r-1}=(j+1)(j+2)(j+3)(j+4)/(16\\cdot 2r(2r-1))$。分子减分母等于 $X^2-Y^2+3$，由此得到符号信息，定位唯一最大值并得出阈值 $F(j)\\ge 2n$。解此阈值得到取整公式，差分性质随之而得。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Haobo Ma",
+          "Wenlin Zhang"
+        ],
+        "locator": "quote_1: bytes 2903..3295 sha256 d7cd8967e18927abe1ebd4053d9f7791a9e6c577aaa663790727780330b40295; quote_2: bytes 2234..2347 sha256 c4a4c99c5d27e4e61a4ec3270c07f8dd6a865408bebcc6cd6606d75babc29258",
+        "path": "README.md",
+        "prior_credit": "{\"authors\": [{\"affiliation\": \"ChronoAI Pte Ltd, Singapore\", \"name\": \"Haobo Ma\"}, {\"affiliation\": \"National University of Singapore; ChronoAI Pte Ltd, Singapore\", \"name\": \"Wenlin Zhang\"}], \"concept_doi\": \"10.5281/zenodo.23957585\", \"current_version\": 3, \"doi\": \"10.5281/zenodo.23957586\", \"license\": \"CC-BY-4.0\", \"source\": {\"bytes\": 15213, \"sha256\": \"b845034701b29e338ef1e2a0a5c12db84dc2af126ac9807fe7b9f2903fcfa69b\", \"url\": \"/api/v1/collected-papers/oeis-a381423-hermite-differences/files/source?version=3\"}, \"work\": \"oeis-a381423-hermite-differences\"}",
+        "revision": "88d6c22a82fcf4ea7b80f7413cc95ccadfcd6324",
+        "sha256": "5dd90135ae9a5aad9a49a270adbce8b6ed3ffaf99eccbf6480fa4f51553ac8ae"
+      },
+      "state": "preparing",
+      "target_digest": "08421c529c311c3d3fa2b19d353bad9524b81c447de6dfaebba42a0d099b7bd5"
+    }
+  }
 }
