@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $H_n(x)=n!\\sum_{k=0}^{\\lfloor n/2\\rfloor}\\frac{(-1)^k(2x)^{n-2k}}{k!(n-2k)!}$ be the physicists' Hermite polynomial. Let $a(n)$ be the least $j\\in\\{0,\\dots,n\\}$ at which the signed coefficient $[x^j]H_n$ is maximal among $[x^i]H_n$, $0\\le i\\le n$. For every $n\\ge0$: (i) the maximum of the signed coefficients is attained at exactly one $j\\le n$; (ii) $a(n)=n-4q(n)$ with $q(n)=\\lfloor (2n+7-\\sqrt{8n+21})/8\\rfloor$; (iii) $a(n)$ is the least integer $j\\ge0$ with $j\\equiv n \\pmod 4$ and $F(j):=j^2+7j+7\\ge 2n$; (iv) $a(n+1)-a(n)\\in\\{1,-3\\}$. For example $H_5=32x^5-160x^3+120x$ gives $a(5)=1$.",
+      "id": "curated-target",
+      "lean_fragment": "import Mathlib\n\nopen Polynomial\n\n-- Source eq. (hermite) (DLMF 18.5.13): physicists' Hermite polynomial\n-- H_n(x) = n! * sum_{k=0}^{floor(n/2)} (-1)^k (2x)^{n-2k} / (k! (n-2k)!).\n-- (n - 2k is never truncated since k ≤ n/2.)\nnoncomputable def physHermite (n : ℕ) : Polynomial ℚ :=\n  ∑ k ∈ Finset.range (n / 2 + 1),\n    C ((n.factorial : ℚ) * (-1) ^ k * 2 ^ (n - 2 * k) /\n        ((k.factorial : ℚ) * ((n - 2 * k).factorial : ℚ))) * X ^ (n - 2 * k)\n\n-- j ∈ {0,…,n} is an exponent at which the signed coefficient [x^j] H_n is maximal.\ndef IsSignedMaxExp (n j : ℕ) : Prop :=\n  j ≤ n ∧ ∀ i : ℕ, i ≤ n → (physHermite n).coeff i ≤ (physHermite n).coeff j\n\n-- Source: a(n) is the least j ∈ {0,…,n} at which [x^j] H_n(x) is maximal (signed).\nnoncomputable def signedMode (n : ℕ) : ℕ := sInf {j : ℕ | IsSignedMaxExp n j}\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ,\n    (∃! j : ℕ, IsSignedMaxExp n j) ∧\n    ((signedMode n : ℤ) =\n        (n : ℤ) - 4 * ⌊((2 * (n : ℝ) + 7) - Real.sqrt (8 * (n : ℝ) + 21)) / 8⌋) ∧\n    IsLeast {j : ℕ | j % 4 = n % 4 ∧ 2 * n ≤ j ^ 2 + 7 * j + 7} (signedMode n) ∧\n    ((signedMode (n + 1) : ℤ) - (signedMode n : ℤ) = 1 ∨\n      (signedMode (n + 1) : ℤ) - (signedMode n : ℤ) = -3)\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-88d6c22a82fcf4ea7b80f7413cc95ccadfcd6324",
+  "reading": {
+    "en": {
+      "contribution": "The proof uses the explicit expansion of $H_n$ and the ratio of consecutive coefficients, $C_{n,r}/C_{n,r-1}=(j+1)(j+2)(j+3)(j+4)/(16\\cdot 2r(2r-1))$. The numerator minus the denominator equals $X^2-Y^2+3$, which gives sign information that locates the unique maximum and yields the threshold $F(j)\\ge 2n$. Solving the threshold gives the floor formula, and the difference property follows from it.",
+      "credit": "Proved by Haobo Ma and Wenlin Zhang. The conjecture was posed by Mike Sheppard in OEIS A381423 (Comments, revision 8). The note also mentions a prior formal Lean proof of the difference assertion in a pinned HermiteSignedMode.lean file (2 November 2026).",
+      "motivation": "The exponent of the largest signed coefficient of $H_n$ is the sequence OEIS A381423, and Sheppard conjectured that its successive differences are always 1 or -3. The note settles this and gives an explicit formula.",
+      "statement": "Let $H_n(x)=n!\\sum_{k=0}^{\\lfloor n/2\\rfloor}\\frac{(-1)^k(2x)^{n-2k}}{k!(n-2k)!}$ be the physicists' Hermite polynomial. Let $a(n)$ be the least $j\\in\\{0,\\dots,n\\}$ at which the signed coefficient $[x^j]H_n$ is maximal among $[x^i]H_n$, $0\\le i\\le n$. For every $n\\ge0$: (i) the maximum of the signed coefficients is attained at exactly one $j\\le n$; (ii) $a(n)=n-4q(n)$ with $q(n)=\\lfloor (2n+7-\\sqrt{8n+21})/8\\rfloor$; (iii) $a(n)$ is the least integer $j\\ge0$ with $j\\equiv n \\pmod 4$ and $F(j):=j^2+7j+7\\ge 2n$; (iv) $a(n+1)-a(n)\\in\\{1,-3\\}$. For example $H_5=32x^5-160x^3+120x$ gives $a(5)=1$.",
+      "title": "Signed Hermite mode: uniqueness, closed formula, and differences in {1,-3}"
+    },
+    "zh": {
+      "contribution": "证明利用 $H_n$ 的显式展开及相邻系数之比 $C_{n,r}/C_{n,r-1}=(j+1)(j+2)(j+3)(j+4)/(16\\cdot 2r(2r-1))$。分子减分母等于 $X^2-Y^2+3$，由此得到符号信息，定位唯一最大值并得出阈值 $F(j)\\ge 2n$。解此阈值得到取整公式，差分性质随之而得。",
+      "credit": "由 Haobo Ma 和 Wenlin Zhang 证明。该猜想由 Mike Sheppard 在 OEIS A381423（Comments，修订版 8）中提出。文中还提到，差分断言此前已有固定版本 HermiteSignedMode.lean 中的形式化 Lean 证明（2026 年 11 月 2 日）。",
+      "motivation": "$H_n$ 最大有符号系数的指数是 OEIS A381423 序列，Sheppard 猜想其相邻差分总是 1 或 -3。本文证明了这一点并给出显式公式。",
+      "statement": "设 $H_n(x)=n!\\sum_{k=0}^{\\lfloor n/2\\rfloor}\\frac{(-1)^k(2x)^{n-2k}}{k!(n-2k)!}$ 为物理学家 Hermite 多项式。设 $a(n)$ 为使有符号系数 $[x^j]H_n$ 在 $[x^i]H_n$（$0\\le i\\le n$）中取最大值的最小 $j\\in\\{0,\\dots,n\\}$。则对每个 $n\\ge0$：(i) 有符号系数的最大值恰在一个 $j\\le n$ 处取得；(ii) $a(n)=n-4q(n)$，其中 $q(n)=\\lfloor (2n+7-\\sqrt{8n+21})/8\\rfloor$；(iii) $a(n)$ 是满足 $j\\equiv n \\pmod 4$ 且 $F(j):=j^2+7j+7\\ge 2n$ 的最小整数 $j\\ge0$；(iv) $a(n+1)-a(n)\\in\\{1,-3\\}$。例如 $H_5=32x^5-160x^3+120x$，故 $a(5)=1$。",
+      "title": "有符号 Hermite 众数：唯一性、闭式公式与差分属于 {1,-3}"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-181153-F090-Signed-Hermite-mode-uniqueness-closed-formula-and-differences-i",
+  "review_scope": {
+    "boundary_cases": "$n=0,\\dots,3$ are included: $q(n)=0$, $a(n)=n$. Example in source: $H_5=32x^5-160x^3+120x$ gives $a(5)=1$.",
+    "correspondence": {
+      "conclusion": "Uniqueness of the signed maximum, the closed formula $a(n)=n-4q(n)$ with $q(n)=\\lfloor(2n+7-\\sqrt{8n+21})/8\\rfloor$, the least-residue characterization via $F(j)\\ge2n$, and $a(n+1)-a(n)\\in\\{1,-3\\}$.",
+      "correspondence": "physHermite is the literal DLMF 18.5.13 expansion of eq. (hermite): the sum over k ∈ range (n/2+1) of n!(-1)^k 2^(n-2k)/(k!(n-2k)!) X^(n-2k), with no truncated subtraction since 2k ≤ n, and signedMode n = sInf {j | j ≤ n ∧ ∀ i ≤ n, coeff i ≤ coeff j} matches the source's 'least j∈{0,…,n} at which [x^j]H_n(x) is maximal, comparing signed coefficients'. The conjunction states all four parts of Theorem 1 for every n: uniqueness (∃! j, IsSignedMaxExp n j), the closed formula a(n)=n-4⌊(2n+7-√(8n+21))/8⌋ in ℤ with a real floor, the least-residue characterization via IsLeast with j%4=n%4 and 2n ≤ j²+7j+7, and the difference in {1,-3} computed in ℤ. Spot checks agree with the source: n=5 gives q=1 and a=1, and n≤3 gives a(n)=n. No hypotheses are dropped or added, and nothing is vacuous.",
+      "definitions": "$H_n(x)=n!\\sum_{k=0}^{\\lfloor n/2\\rfloor}\\frac{(-1)^k(2x)^{n-2k}}{k!(n-2k)!}$ (physicists' Hermite polynomial, source eq. (hermite), DLMF 18.5.13). $a(n)$ is the least $j\\in\\{0,\\dots,n\\}$ at which the signed coefficient $[x^j]H_n$ is maximal among $[x^i]H_n$, $0\\le i\\le n$. $q(n)$ is defined by the floor formula and $F(j)=j^2+7j+7$.",
+      "hypotheses": "None beyond $n\\in\\mathbb N$.",
+      "reviewer": "site-review-ZLGQjoueOySiCwylKhKUltsR6qjyHUEEy7EBszp9SuY",
+      "scope": "Original curated target direct-fa20d78312326772ac0c14b7 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+      "source_statement": "Let $H_n(x)=n!\\sum_{k=0}^{\\lfloor n/2\\rfloor}\\frac{(-1)^k(2x)^{n-2k}}{k!(n-2k)!}$ be the physicists' Hermite polynomial. Let $a(n)$ be the least $j\\in\\{0,\\dots,n\\}$ at which the signed coefficient $[x^j]H_n$ is maximal among $[x^i]H_n$, $0\\le i\\le n$. For every $n\\ge0$: (i) the maximum of the signed coefficients is attained at exactly one $j\\le n$; (ii) $a(n)=n-4q(n)$ with $q(n)=\\lfloor (2n+7-\\sqrt{8n+21})/8\\rfloor$; (iii) $a(n)$ is the least integer $j\\ge0$ with $j\\equiv n \\pmod 4$ and $F(j):=j^2+7j+7\\ge 2n$; (iv) $a(n+1)-a(n)\\in\\{1,-3\\}$. For example $H_5=32x^5-160x^3+120x$ gives $a(5)=1$."
+    },
+    "dependencies": "Explicit Hermite expansion (DLMF 18.5.13); ratio $C_{n,r}/C_{n,r-1}=(j+1)(j+2)(j+3)(j+4)/(16(2r)(2r-1))$ and the identity numerator minus denominator $=X^2-Y^2+3$.",
+    "domains": "$n,j\\in\\mathbb N$; coefficients are rationals (in fact integers); the floor formula is evaluated over $\\mathbb R$; $a(n+1)-a(n)$ is computed in $\\mathbb Z$.",
+    "nonvacuity": "No hypotheses; the statement holds for every degree $n$, e.g. $n=5$ with $a(5)=1$, $q(5)=1$ (source example).",
+    "preparer": "site-publication-88d6c22a82fcf4ea7b80f7413cc95ccadfcd6324",
+    "reviewer": "site-review-ZLGQjoueOySiCwylKhKUltsR6qjyHUEEy7EBszp9SuY",
+    "source_sha256": "5dd90135ae9a5aad9a49a270adbce8b6ed3ffaf99eccbf6480fa4f51553ac8ae",
+    "target_digest": "08421c529c311c3d3fa2b19d353bad9524b81c447de6dfaebba42a0d099b7bd5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haobo Ma",
+      "Wenlin Zhang"
+    ],
+    "locator": "quote_1: bytes 2903..3295 sha256 d7cd8967e18927abe1ebd4053d9f7791a9e6c577aaa663790727780330b40295; quote_2: bytes 2234..2347 sha256 c4a4c99c5d27e4e61a4ec3270c07f8dd6a865408bebcc6cd6606d75babc29258",
+    "path": "README.md",
+    "prior_credit": "{\"authors\": [{\"affiliation\": \"ChronoAI Pte Ltd, Singapore\", \"name\": \"Haobo Ma\"}, {\"affiliation\": \"National University of Singapore; ChronoAI Pte Ltd, Singapore\", \"name\": \"Wenlin Zhang\"}], \"concept_doi\": \"10.5281/zenodo.23957585\", \"current_version\": 3, \"doi\": \"10.5281/zenodo.23957586\", \"license\": \"CC-BY-4.0\", \"source\": {\"bytes\": 15213, \"sha256\": \"b845034701b29e338ef1e2a0a5c12db84dc2af126ac9807fe7b9f2903fcfa69b\", \"url\": \"/api/v1/collected-papers/oeis-a381423-hermite-differences/files/source?version=3\"}, \"work\": \"oeis-a381423-hermite-differences\"}",
+    "revision": "88d6c22a82fcf4ea7b80f7413cc95ccadfcd6324",
+    "sha256": "5dd90135ae9a5aad9a49a270adbce8b6ed3ffaf99eccbf6480fa4f51553ac8ae"
+  },
+  "source_digest": "5dd90135ae9a5aad9a49a270adbce8b6ed3ffaf99eccbf6480fa4f51553ac8ae",
+  "sources": {
+    "README.md": {
+      "sha256": "5dd90135ae9a5aad9a49a270adbce8b6ed3ffaf99eccbf6480fa4f51553ac8ae"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Polynomial\n\n-- Source eq. (hermite) (DLMF 18.5.13): physicists' Hermite polynomial\n-- H_n(x) = n! * sum_{k=0}^{floor(n/2)} (-1)^k (2x)^{n-2k} / (k! (n-2k)!).\n-- (n - 2k is never truncated since k ≤ n/2.)\nnoncomputable def physHermite (n : ℕ) : Polynomial ℚ :=\n  ∑ k ∈ Finset.range (n / 2 + 1),\n    C ((n.factorial : ℚ) * (-1) ^ k * 2 ^ (n - 2 * k) /\n        ((k.factorial : ℚ) * ((n - 2 * k).factorial : ℚ))) * X ^ (n - 2 * k)\n\n-- j ∈ {0,…,n} is an exponent at which the signed coefficient [x^j] H_n is maximal.\ndef IsSignedMaxExp (n j : ℕ) : Prop :=\n  j ≤ n ∧ ∀ i : ℕ, i ≤ n → (physHermite n).coeff i ≤ (physHermite n).coeff j\n\n-- Source: a(n) is the least j ∈ {0,…,n} at which [x^j] H_n(x) is maximal (signed).\nnoncomputable def signedMode (n : ℕ) : ℕ := sInf {j : ℕ | IsSignedMaxExp n j}\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ,\n    (∃! j : ℕ, IsSignedMaxExp n j) ∧\n    ((signedMode n : ℤ) =\n        (n : ℤ) - 4 * ⌊((2 * (n : ℝ) + 7) - Real.sqrt (8 * (n : ℝ) + 21)) / 8⌋) ∧\n    IsLeast {j : ℕ | j % 4 = n % 4 ∧ 2 * n ≤ j ^ 2 + 7 * j + 7} (signedMode n) ∧\n    ((signedMode (n + 1) : ℤ) - (signedMode n : ℤ) = 1 ∨\n      (signedMode (n + 1) : ℤ) - (signedMode n : ℤ) = -3)\n",
+    "state": "preparing",
+    "target_digest": "08421c529c311c3d3fa2b19d353bad9524b81c447de6dfaebba42a0d099b7bd5"
+  },
+  "target_id": "proposition"
+}
