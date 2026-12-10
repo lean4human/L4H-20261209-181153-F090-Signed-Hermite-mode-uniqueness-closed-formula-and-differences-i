@@ -24,6 +24,30 @@
           "value": "$H_n$ 最大有符号系数的指数是 OEIS A381423 序列，Sheppard 猜想其相邻差分总是 1 或 -3。本文证明了这一点并给出显式公式。\n\n证明利用 $H_n$ 的显式展开及相邻系数之比 $C_{n,r}/C_{n,r-1}=(j+1)(j+2)(j+3)(j+4)/(16\\cdot 2r(2r-1))$。分子减分母等于 $X^2-Y^2+3$，由此得到符号信息，定位唯一最大值并得出阈值 $F(j)\\ge 2n$。解此阈值得到取整公式，差分性质随之而得。"
         }
       },
+      "review": {
+        "boundary_cases": "$n=0,\\dots,3$ are included: $q(n)=0$, $a(n)=n$. Example in source: $H_5=32x^5-160x^3+120x$ gives $a(5)=1$.",
+        "correspondence": {
+          "conclusion": "Uniqueness of the signed maximum, the closed formula $a(n)=n-4q(n)$ with $q(n)=\\lfloor(2n+7-\\sqrt{8n+21})/8\\rfloor$, the least-residue characterization via $F(j)\\ge2n$, and $a(n+1)-a(n)\\in\\{1,-3\\}$.",
+          "correspondence": "physHermite is the literal DLMF 18.5.13 expansion of eq. (hermite): the sum over k ∈ range (n/2+1) of n!(-1)^k 2^(n-2k)/(k!(n-2k)!) X^(n-2k), with no truncated subtraction since 2k ≤ n, and signedMode n = sInf {j | j ≤ n ∧ ∀ i ≤ n, coeff i ≤ coeff j} matches the source's 'least j∈{0,…,n} at which [x^j]H_n(x) is maximal, comparing signed coefficients'. The conjunction states all four parts of Theorem 1 for every n: uniqueness (∃! j, IsSignedMaxExp n j), the closed formula a(n)=n-4⌊(2n+7-√(8n+21))/8⌋ in ℤ with a real floor, the least-residue characterization via IsLeast with j%4=n%4 and 2n ≤ j²+7j+7, and the difference in {1,-3} computed in ℤ. Spot checks agree with the source: n=5 gives q=1 and a=1, and n≤3 gives a(n)=n. No hypotheses are dropped or added, and nothing is vacuous.",
+          "definitions": "$H_n(x)=n!\\sum_{k=0}^{\\lfloor n/2\\rfloor}\\frac{(-1)^k(2x)^{n-2k}}{k!(n-2k)!}$ (physicists' Hermite polynomial, source eq. (hermite), DLMF 18.5.13). $a(n)$ is the least $j\\in\\{0,\\dots,n\\}$ at which the signed coefficient $[x^j]H_n$ is maximal among $[x^i]H_n$, $0\\le i\\le n$. $q(n)$ is defined by the floor formula and $F(j)=j^2+7j+7$.",
+          "hypotheses": "None beyond $n\\in\\mathbb N$.",
+          "reviewer": "site-review-ZLGQjoueOySiCwylKhKUltsR6qjyHUEEy7EBszp9SuY",
+          "scope": "Original curated target direct-fa20d78312326772ac0c14b7 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+          "source_statement": "Let $H_n(x)=n!\\sum_{k=0}^{\\lfloor n/2\\rfloor}\\frac{(-1)^k(2x)^{n-2k}}{k!(n-2k)!}$ be the physicists' Hermite polynomial. Let $a(n)$ be the least $j\\in\\{0,\\dots,n\\}$ at which the signed coefficient $[x^j]H_n$ is maximal among $[x^i]H_n$, $0\\le i\\le n$. For every $n\\ge0$: (i) the maximum of the signed coefficients is attained at exactly one $j\\le n$; (ii) $a(n)=n-4q(n)$ with $q(n)=\\lfloor (2n+7-\\sqrt{8n+21})/8\\rfloor$; (iii) $a(n)$ is the least integer $j\\ge0$ with $j\\equiv n \\pmod 4$ and $F(j):=j^2+7j+7\\ge 2n$; (iv) $a(n+1)-a(n)\\in\\{1,-3\\}$. For example $H_5=32x^5-160x^3+120x$ gives $a(5)=1$."
+        },
+        "dependencies": "Explicit Hermite expansion (DLMF 18.5.13); ratio $C_{n,r}/C_{n,r-1}=(j+1)(j+2)(j+3)(j+4)/(16(2r)(2r-1))$ and the identity numerator minus denominator $=X^2-Y^2+3$.",
+        "domains": "$n,j\\in\\mathbb N$; coefficients are rationals (in fact integers); the floor formula is evaluated over $\\mathbb R$; $a(n+1)-a(n)$ is computed in $\\mathbb Z$.",
+        "evidence": {
+          "audit_sha256": "c68069d8453376b1fc3f894f1c9fe985b7b5dac0af70d88bc42078492b35c25b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3caeed357cf12178452b32f7f97c13daf48b719578eaaca39ca0768ebcc6780e"
+        },
+        "nonvacuity": "No hypotheses; the statement holds for every degree $n$, e.g. $n=5$ with $a(5)=1$, $q(5)=1$ (source example).",
+        "preparer": "site-publication-88d6c22a82fcf4ea7b80f7413cc95ccadfcd6324",
+        "reviewer": "site-review-ZLGQjoueOySiCwylKhKUltsR6qjyHUEEy7EBszp9SuY",
+        "source_sha256": "5dd90135ae9a5aad9a49a270adbce8b6ed3ffaf99eccbf6480fa4f51553ac8ae",
+        "target_digest": "08421c529c311c3d3fa2b19d353bad9524b81c447de6dfaebba42a0d099b7bd5"
+      },
       "source": {
         "authors": [
           "Haobo Ma",
@@ -35,7 +59,7 @@
         "revision": "88d6c22a82fcf4ea7b80f7413cc95ccadfcd6324",
         "sha256": "5dd90135ae9a5aad9a49a270adbce8b6ed3ffaf99eccbf6480fa4f51553ac8ae"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "08421c529c311c3d3fa2b19d353bad9524b81c447de6dfaebba42a0d099b7bd5"
     }
   }
